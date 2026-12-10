@@ -161,7 +161,6 @@ in
             name = "Picture in Picture";
 
             match = {
-              #title = "^Picture-in-Picture$";
               title = "Picture-in-Picture";
             };
 

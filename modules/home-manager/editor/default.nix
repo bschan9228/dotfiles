@@ -64,9 +64,22 @@
 
   # TODO: telescope / class tree / file tree? / file navigation; vifm? / hierarchy view / context display
   programs.neovim = {
-    # enable = true; # Somehow enable is not working
+    enable = true;
+
     extraConfig = ''
+      set nu rnu
     '';
+
+    extraLuaConfig = ''
+      require('orgmode').setup({
+        org_agenda_files = '~/org/**/*',
+        org_default_notes_file = '~/org/refile.org',
+      })
+    '';
+
+    plugins = with pkgs.vimPlugins; [
+      orgmode
+    ];
   };
 
   programs.vscode = {

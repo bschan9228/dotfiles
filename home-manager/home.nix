@@ -85,8 +85,19 @@
 
     ## web
     nodejs
-    burpsuite
+    (symlinkJoin {
+      name = "burpsuite";
+      paths = [ burpsuite ];
+      nativeBuildInputs = [ makeWrapper ];
+      postBuild = ''
+        wrapProgram $out/bin/burpsuite \
+          --set GDK_BACKEND x11 \
+          --set GDK_SCALE 2.5 \
+          --set GDK_DPI_SCALE 2.5
+      '';
+    })
     bruno
+    hashid # identify hash types
 
     jq # Terminal Json
     xmlstarlet # Terminal xml
@@ -105,6 +116,7 @@
     # Electronics
     unstablePkgs.kicad
     #easyeda2kicad
+    saleae-logic-2
 
     # Hardware
     ltspice
@@ -134,6 +146,11 @@
     enable = true;
     defaultApplications = {
       "application/pdf" = [ "firefox.desktop" ];
+      "text/html" = [ "firefox.desktop" ];
+      "x-scheme-handler/http" = [ "firefox.desktop" ];
+      "x-scheme-handler/https" = [ "firefox.desktop" ];
+      "x-scheme-handler/about" = [ "firefox.desktop" ];
+      "x-scheme-handler/unknown" = [ "firefox.desktop" ];
     };
   };
 
